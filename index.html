@@ -535,9 +535,9 @@ case 3:return `<div class="split"><div class="stack"><div class="panel night sta
 <div class="small">分工时定好谁引导、谁拍摄、谁在活动后回访家长。</div></div><div class="row">${btn('策划自查 · '+S.checks.length+'/8','checklist','out','check')}${btn('换个选题','go:2','out','reset')}</div></div>
 <div>${['家长关心什么','老师怎么接','孩子再试一次'].map((h,i)=>`<div class="shot"><div class="num">0${i+1}<span class="small">${['0–5 秒','5–18 秒','18–30 秒'][i]}</span></div><div><b>${[3,4].includes(S.case)&&i===2?'后续怎么跟进':h}</b>${c[4+i]}</div></div>`).join('')}</div></div>`;
 case 4:return `<div class="split"><div class="stack"><div class="tag">${ic('write')} 两人一组　·　一人口述，一人记录</div>
-${field(id+'q','家长正在问什么？',c[2])}${field(id+'a','现场做了什么？计划中的事请注明。',c[3])}${field(id+'s','手里有什么可以用？','如经同意的物品特写、匿名记录。没有就写“待补”。',2)}</div>
+${field(id+'q','家长正在问什么？','写下家长的一句原话。')}${field(id+'a','现场做了什么？计划中的事请注明。','按先后写清老师和孩子各做了什么。')}${field(id+'s','手里有什么可以用？','如经同意的物品特写、匿名记录。没有就写“待补”。',2)}</div>
 <div class="stack"><div class="panel night stack"><div class="tag">${c[0]}　·　提示词练习</div><h3>先把背景讲清，再请 AI 追问。</h3><p>请 AI 先问清三件事，再拟标题、排镜头、写一句家长可以带回家的建议。</p><div class="row">${btn('查看我的提示词','publicPrompt','sun','star')}${btn('填入示例','fillCase','frost')}</div></div>
-<div class="footnote">灰字为示例。只填匿名材料，未填项会标为待确认。这里在本机整理提示词，不会自动发送给 AI。</div></div></div>`;
+<div class="footnote">只填匿名材料，未填项会标为待确认。这里在本机整理提示词，不会自动发送给 AI。</div></div></div>`;
 case 5:return `<div class="split">${art(0,'一支铅笔，三次观察','一年级语文　·　虚构记录')}
 <div class="stack">${tab(observe.map(a=>a[0]),'stage',S.stage)}
 <h3>${ob[1]}</h3><p>${ob[2]}</p><div class="feedback">${ob[3]}</div>
@@ -566,7 +566,7 @@ case 9:return `<div class="stack">${tab(subjects.map(x=>x[0]),'subject',S.subjec
 <h3>${v[1]}</h3><p>${v[2]}</p><div class="feedback"><b>老师追问</b>　${v[3]}</div>
 <div class="row subjectActions">${btn('换一道题验证','transfer','','target')}${btn('带入行动单','useSubject','out','write')}${btn('用我的课备一次','prep','out','star')}</div></div></div></div>`;
 case 10:return `<div class="split">
-<div class="panel night stack"><div class="tag">${ic('time')} 同伴练习　·　${v[0]}</div><h3>${v[1]}</h3>
+<div class="panel night stack"><div class="tag">${ic('time')} 同伴练习　·　${v[0]}</div><h3>${['从动作讲到诗人的心情。','用纸条讲清为什么要先比整体。','用英语让同伴摆出球的位置。','讲清为什么只改一个条件。'][S.subject]}</h3>
 <div class="clockFace" id="counter">01:00</div><div class="row timerBtns">${btn('开始计时','tick','sun','play')}${btn('重新计时','rewind','frost','reset')}</div><small style="text-align:center" id="timerNote" aria-live="polite">两人轮换，每人讲 60 秒，同伴追问 30 秒。</small></div>
 <div class="stack"><h3>听完后，请同伴提三个问题。</h3><div class="tasks">${['不用术语，也能听懂吗？','换一个例子，还能讲通吗？','哪一句需要回到教材或实验再核对？'].map((t,i)=>`<label><input type="checkbox" data-peer="${i}" ${S['peer'+i]?'checked':''}>${t}</label>`).join('')}</div>
 ${field('peer','把刚才最容易卡住的一句话，重新说一遍。','我会换成这样一句话……')}</div></div>`;
@@ -697,7 +697,7 @@ case 'listen':return sound();case 'pair1':return sound(1);case 'pair2':return so
 case 'quiz':S.quiz=i;save();document.querySelectorAll('.option').forEach((a,n)=>{a.classList.toggle('active',n===i);a.setAttribute('aria-pressed',n===i)});$('#quizFeedback').innerHTML=quizFeedback();return;
 case 'teachPrompt':return teachPrompt();
 case 'motion':return dialog('每个点只在原位附近往返',`<div class="stack"><p>盯住金色点，看看它有没有从最左边跑到最右边。再观察点与点之间较密的区域。</p><div class="night panel"><svg style="width:100%;height:auto" viewBox="0 0 620 110" role="img" aria-label="空气微粒疏密变化的放慢示意"><path d="M214 6v99" stroke="#d8e8e1" stroke-dasharray="4 5" opacity=".65"/>${Array.from({length:33},(_,n)=>`<circle cx="${27+n*17-.001}" cy="55" r="${n===11?7:4.2}" fill="${n===11?'#ffcc51':'#b6eddf'}"><animateTransform attributeName="transform" type="translate" values="0 0;13 0;0 0;-13 0;0 0" dur="2.3s" begin="${(n-33)*.155}s" repeatCount="indefinite" calcMode="spline" keySplines=".35 0 .65 1;.35 0 .65 1;.35 0 .65 1;.35 0 .65 1"/></circle>`).join('')}</svg></div><p class="feedback">每个点只在自己的位置附近来回动，疏密变化却向前传。这里把速度放慢、位移放大，方便观察。</p></div>`);
-case 'poem':return dialog('演一演，再读一遍','<div class="stack"><h3>举头望明月，低头思故乡。</h3><p>甲只读诗句，不做示范。乙听到“举头”和“低头”时，用动作回应。</p><p>换人后，读到“思”时停下来。问对方，光看动作就知道他在想什么吗？哪几个字给了你线索？</p>'+btn('换一道题验证','transfer','','right')+'</div>');
+case 'poem':return dialog('演一演，再读一遍','<div class="stack"><p>甲读刚才的两句诗，不做示范。乙听到“举头”和“低头”时，用动作回应。</p><p>换人后，读到“思”时停下来。问对方，光看动作就知道他在想什么吗？哪几个字给了你线索？</p>'+btn('换一道题验证','transfer','','right')+'</div>');
 case 'sci':S.try=i+1;return redraw();
 case 'reveal':S.try=1;return redraw();
 case 'transfer':return dialog(v[0]+' · 换个情境试一试','<div class="stack"><h3>'+v[4]+'</h3><div class="feedback"><b>怎样算说清楚了？</b><br>'+v[5]+'</div><p>同伴追问一句“你是怎么知道的？”听他用自己的话再解释一次。</p>'+btn('带入行动单','useSubject','','write')+'</div>');
